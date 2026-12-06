@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:demo1/home_screen.dart';
+import 'package:demo1/register.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -30,13 +31,6 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       return;
     }
-
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   SnackBar(
-    //     content: Text("Username: $email, & Password: $pass"),
-    //     backgroundColor: Colors.green,
-    //   ),
-    // );
     loginController(email, pass);
   }
 
@@ -72,6 +66,10 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch(e) {
       print(e);
     }
+  }
+
+  void register(){
+    Navigator.push(context, MaterialPageRoute(builder: (context) => Register()));
   }
 
   @override
@@ -128,13 +126,15 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               child: Text("Login", style: TextStyle(color: Colors.black),),
             ),
+          ),
+          SizedBox(height: 20,),
+          Text("Now have account ?"),
+          TextButton(
+              onPressed: register,
+              child: Text("Click Me")
           )
         ],
       ),
     );
   }
-}
-
-extension on http.Response {
-  void operator [](String other) {}
 }

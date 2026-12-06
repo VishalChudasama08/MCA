@@ -2,7 +2,7 @@ import 'package:demo1/home_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import 'FirebaseRegister.dart';
+import 'firebase_register.dart';
 
 class FirebaseLogin extends StatefulWidget{
   const FirebaseLogin({super.key});
